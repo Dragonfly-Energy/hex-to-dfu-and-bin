@@ -27,6 +27,5 @@ runs:
     - name: create dfu and bin files
       shell: bash
       run: |
-        echo  ${{ steps.setup-python.outputs.python-path }}
         hex2dfu -h=${{ inputs.hex }} -o=${{ inputs.dfu }}
-        python -m dfuse_extract.py ${{ inputs.dfu }} --extract --bin-file=${{ inputs.bin }}}
+        python -m dfuse_extract ${{ inputs.dfu }} --extract --bin-file=${{ inputs.bin }}}
