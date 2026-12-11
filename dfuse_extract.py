@@ -153,6 +153,12 @@ def parse_args():
         help='Save metadata to a JSON file (during list or extract).'
     )
 
+    parser.add_argument(
+            '--bin-filepath', type=argparse.FileType('w'),
+            dest='bin_file', metavar='filename',
+            help='Destination for outgoing BIN file(s).'
+    )
+
     return parser.parse_args()
 
 def action_list(dfuse_file):
@@ -173,10 +179,11 @@ def action_list(dfuse_file):
 def action_extract(dfuse_file):
     for image_index, image in enumerate(dfuse_file.images):
         for image_element_index, image_element in enumerate(image.elements):
-            filename = 'image{}_element{}_0x{:X}.bin'.format(
-                image_index, image_element_index, image_element.address
-            )
-
+            filename = args.bin_file
+            if filename is None: 
+                filename = 'image{}_element{}_0x{:X}.bin'.format(
+                    image_index, image_element_index, image_element.address
+                )
             with open(filename, 'wb') as f:
                 f.write(image_element.data)
 
