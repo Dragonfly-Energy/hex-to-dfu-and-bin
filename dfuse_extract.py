@@ -154,7 +154,7 @@ def parse_args():
     )
 
     parser.add_argument(
-            '--bin-filepath', type=argparse.FileType('w'),
+            '--bin-filepath',
             dest='bin_file', metavar='filename',
             help='Destination for outgoing BIN file(s).'
     )
@@ -176,19 +176,19 @@ def action_list(dfuse_file):
     print()
     print('Hint: extract with \'--extract\'')
 
-def action_extract(dfuse_file):
+def action_extract(dfuse_file, bin_file=None):
     for image_index, image in enumerate(dfuse_file.images):
         for image_element_index, image_element in enumerate(image.elements):
-            filename = args.bin_file
-            if filename is None: 
-                filename = 'image{}_element{}_0x{:X}.bin'.format(
+            
+            if bin_file is None: 
+                bin_file = 'image{}_element{}_0x{:X}.bin'.format(
                     image_index, image_element_index, image_element.address
                 )
-            with open(filename, 'wb') as f:
+            with open(bin_file, 'wb') as f:
                 f.write(image_element.data)
 
             print('Extracted image {}, element {} to {}'.format(
-                image_index, image_element_index, filename
+                image_index, image_element_index, bin_file
             ))
 
 def save_metadata(dfuse_file, metadata_file):
@@ -224,11 +224,10 @@ def main():
     except RuntimeError as e:
         print('Parse error: {}'.format(e), file=sys.stderr)
         return
-
     if args.action == 'list':
         action_list(dfuse_file)
     elif args.action == 'extract':
-        action_extract(dfuse_file)
+        action_extract(dfuse_file, args.bin_file)
 
     if args.metadata_file:
         save_metadata(dfuse_file, args.metadata_file)
