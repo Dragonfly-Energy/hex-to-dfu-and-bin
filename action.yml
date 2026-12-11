@@ -25,7 +25,7 @@ runs:
       with:
         python-version: "3.14.10" 
     - name: create dfu and bin files
-      shell: bash
+      shell: pwsh
       run: |
          ${{ github.action_path }}\hex2dfu.exe -h=${{ inputs.hex }} -o=${{ inputs.dfu }}
          python ${{ github.action_path }}\dfuse_extract.py ${{ inputs.dfu }} --extract --bin-file=${{ inputs.bin }}
